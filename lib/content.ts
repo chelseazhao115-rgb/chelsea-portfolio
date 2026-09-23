@@ -177,7 +177,7 @@ export const copy: Record<Locale, PageCopy> = {
     educationIntro: "两段教育经历放在这里。点击明信片可以查看专业、课程和成绩。",
     educationHint: "点击翻面",
     education: [
-      { id: "um", school: "马来亚大学", degree: "应用统计学 · 硕士", date: "2025.09 — 2027.06", badge: "QS 56 · GPA 3.82/4.00", courses: "R、Python、高级计量、时间序列分析、数据分析、统计学原理", image: "/um-1.jpg", secondaryImage: "/um-2.jpg", imageAlt: "Chelsea 在马来亚大学校园" },
+      { id: "um", school: "马来亚大学", degree: "应用统计学 · 硕士", date: "2025.09 — 2027.06", badge: "QS 56 · GPA 3.82/4.00", courses: "R、Python、高级计量、时间序列分析、数据分析、统计学原理", image: "/um-3.jpg", secondaryImage: "/um-4.jpg", imageAlt: "Chelsea 在马来亚大学校园" },
       { id: "lzu", school: "兰州大学", degree: "管理学基地班 · 学士", date: "2020.09 — 2024.07", badge: "985／双一流 · GPA 3.82/5.00", courses: "博弈论、大数据与人工智能、数据挖掘与机器学习、线性代数、高等数学", image: "/lzu.jpg", secondaryImage: "/lzu-5.jpg", imageAlt: "Chelsea 在兰州大学校园" },
     ],
     awardsTitle: "一些比赛和奖项",
@@ -282,7 +282,7 @@ export const copy: Record<Locale, PageCopy> = {
     educationIntro: "Turn a postcard over to see the courses and foundations behind the work.",
     educationHint: "Click to flip",
     education: [
-      { id: "um", school: "University of Malaya", degree: "MSc Applied Statistics", date: "Sep 2025 — Jun 2027", badge: "QS 56 · GPA 3.82/4.00", courses: "R, Python, advanced econometrics, time-series analysis, data analysis and statistical principles", image: "/um-1.jpg", secondaryImage: "/um-2.jpg", imageAlt: "Chelsea on the University of Malaya campus" },
+      { id: "um", school: "University of Malaya", degree: "MSc Applied Statistics", date: "Sep 2025 — Jun 2027", badge: "QS 56 · GPA 3.82/4.00", courses: "R, Python, advanced econometrics, time-series analysis, data analysis and statistical principles", image: "/um-3.jpg", secondaryImage: "/um-4.jpg", imageAlt: "Chelsea on the University of Malaya campus" },
       { id: "lzu", school: "Lanzhou University", degree: "BSc Management", date: "Sep 2020 — Jul 2024", badge: "Project 985 / Double First Class · GPA 3.82/5.00", courses: "Game theory, big data and AI, data mining and machine learning, linear algebra and advanced mathematics", image: "/lzu.jpg", secondaryImage: "/lzu-5.jpg", imageAlt: "Chelsea on the Lanzhou University campus" },
     ],
     awardsTitle: "Milestones left by sustained effort",
