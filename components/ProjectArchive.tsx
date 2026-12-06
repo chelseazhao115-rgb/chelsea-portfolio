@@ -8,8 +8,8 @@ import type { Locale, ProjectSummary } from "@/lib/content";
 type ProjectArchiveProps = { locale: Locale; projects: ProjectSummary[] };
 
 const labels = {
-  zh: { completed: "Completed", working: "持续迭代中", placeholder: "待补充", caseStudy: "查看案例", live: "打开产品", github: "GitHub", previous: "向左浏览", next: "向右浏览" },
-  en: { completed: "Completed", working: "Working on", placeholder: "To add", caseStudy: "View case study", live: "Live product", github: "GitHub", previous: "Scroll left", next: "Scroll right" },
+  zh: { completed: "Completed", working: "持续迭代中", placeholder: "待补充", caseStudy: "查看案例", demo: "视频 Demo", live: "打开产品", github: "GitHub", previous: "向左浏览", next: "向右浏览" },
+  en: { completed: "Completed", working: "Working on", placeholder: "To add", caseStudy: "View case study", demo: "Video demo", live: "Live product", github: "GitHub", previous: "Scroll left", next: "Scroll right" },
 } as const;
 
 function ProjectVisual({ project }: { project: ProjectSummary }) {
@@ -23,6 +23,10 @@ function ProjectVisual({ project }: { project: ProjectSummary }) {
 
 function ArrowIcon() {
   return <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M9 4l4 4-4 4" /></svg>;
+}
+
+function PlayIcon() {
+  return <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m5 3 8 5-8 5z" /></svg>;
 }
 
 export function ProjectArchive({ locale, projects }: ProjectArchiveProps) {
@@ -75,6 +79,7 @@ export function ProjectArchive({ locale, projects }: ProjectArchiveProps) {
           <p>{project.subtitle}</p>
           <div className="builder-card-actions">
             {project.caseSlug ? <Link href={`/${locale}/projects/${project.caseSlug}`}>{text.caseStudy}<ArrowIcon /></Link> : null}
+            {project.demo ? <a href={project.demo} target="_blank" rel="noreferrer" aria-label={`${project.title} ${text.demo}`} title={text.demo}>{text.demo}<PlayIcon /></a> : null}
             {project.github ? <a className="builder-icon-link" href={project.github} target="_blank" rel="noreferrer" aria-label={`${project.title} ${text.github}`} title={text.github}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3.3-.4 6.8-1.6 6.8-7A5.4 5.4 0 0 0 19.4 4 5 5 0 0 0 19.3.5S18.2.1 15 1.8a13.4 13.4 0 0 0-7 0C4.8.1 3.7.5 3.7.5A5 5 0 0 0 3.6 4a5.4 5.4 0 0 0-1.4 3.7c0 5.3 3.5 6.5 6.8 7A4.8 4.8 0 0 0 8 18v4M8 19c-3 .9-3-1.5-4-2" /></svg></a> : null}
             {project.live ? <a className="builder-icon-link" href={project.live} target="_blank" rel="noreferrer" aria-label={`${project.title} ${text.live}`} title={text.live}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3h7v7M10 14 21 3M21 14v6a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h6" /></svg></a> : null}
           </div>

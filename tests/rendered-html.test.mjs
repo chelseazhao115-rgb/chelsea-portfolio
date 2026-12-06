@@ -18,7 +18,11 @@ test("renders the bilingual portfolio home pages", async () => {
     const response = await render(path);
     assert.equal(response.status, 200);
     assert.match(response.headers.get("content-type") ?? "", /^text\/html\b/i);
-    assert.match(await response.text(), new RegExp(expected, "i"));
+    const html = await response.text();
+    assert.match(html, new RegExp(expected, "i"));
+    assert.match(html, /6a23f4cb000000001503d12d/);
+    assert.match(html, /6b128693000000002a0110c1/);
+    assert.match(html, new RegExp(path === "/zh" ? "视频 Demo" : "Video demo"));
   }
 });
 
