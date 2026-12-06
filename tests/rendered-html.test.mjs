@@ -22,8 +22,8 @@ test("renders the bilingual portfolio home pages", async () => {
   }
 });
 
-test("renders all five project cases in both languages", async () => {
-  const slugs = ["rescue-ducks", "reading-lens", "job-tracker", "tencent-bootcamp", "portfolio"];
+test("renders all six project cases in both languages", async () => {
+  const slugs = ["rescue-ducks", "reading-lens", "job-tracker", "spoken-english-collector", "tencent-bootcamp", "portfolio"];
   for (const locale of ["zh", "en"]) {
     for (const slug of slugs) {
       const response = await render(`/${locale}/projects/${slug}`);
@@ -37,11 +37,9 @@ test("renders all five project cases in both languages", async () => {
 
 test("redirects legacy learning-tool routes to Reading Lens", async () => {
   for (const locale of ["zh", "en"]) {
-    for (const slug of ["agora", "spoken-english-collector"]) {
-      const response = await render(`/${locale}/projects/${slug}`);
-      assert.equal(response.status, 307);
-      assert.equal(new URL(response.headers.get("location")).pathname, `/${locale}/projects/reading-lens`);
-    }
+    const response = await render(`/${locale}/projects/agora`);
+    assert.equal(response.status, 307);
+    assert.equal(new URL(response.headers.get("location")).pathname, `/${locale}/projects/reading-lens`);
   }
 });
 
@@ -58,7 +56,7 @@ test("renders the bilingual product workflow with honest evidence boundaries", a
 });
 
 test("keeps the product workflow exclusive to the methods case", async () => {
-  for (const slug of ["rescue-ducks", "reading-lens", "job-tracker", "portfolio"]) {
+  for (const slug of ["rescue-ducks", "reading-lens", "job-tracker", "spoken-english-collector", "portfolio"]) {
     const response = await render(`/zh/projects/${slug}`);
     assert.equal(response.status, 200);
     assert.doesNotMatch(await response.text(), /class="product-process shell"/);

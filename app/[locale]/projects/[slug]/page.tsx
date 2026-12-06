@@ -8,8 +8,8 @@ import { SiteHeader } from "@/components/SiteHeader";
 import { copy, projectCases, type Locale, type ProjectSlug } from "@/lib/content";
 
 const locales: Locale[] = ["zh", "en"];
-const slugs: ProjectSlug[] = ["rescue-ducks", "reading-lens", "job-tracker", "tencent-bootcamp", "portfolio"];
-const legacySlugs = ["agora", "spoken-english-collector"];
+const slugs: ProjectSlug[] = ["rescue-ducks", "reading-lens", "job-tracker", "spoken-english-collector", "tencent-bootcamp", "portfolio"];
+const legacySlugs = ["agora"];
 export function generateStaticParams() { return locales.flatMap((locale) => [...slugs, ...legacySlugs].map((slug) => ({ locale, slug }))); }
 
 function CaseVisual({ slug, item }: { slug: ProjectSlug; item: (typeof projectCases)[Locale][ProjectSlug] }) {
@@ -27,9 +27,17 @@ function CaseVisual({ slug, item }: { slug: ProjectSlug; item: (typeof projectCa
       <ol><li>Interested</li><li>Applied</li><li>Assessment</li><li>Interview</li><li>Offer / Reject</li></ol>
     </div>
   </div>;
+  if (slug === "spoken-english-collector") return <div className="case-shot case-shot-spoken" role="img" aria-label="Spoken English Collector workflow">
+    <div className="spoken-detail-visual">
+      <span>CHROME SIDE PANEL · LOCAL FIRST</span>
+      <strong>Catch the phrase.<br />Keep the context.</strong>
+      <div className="spoken-detail-flow"><span>Capture + OCR</span><span>AI analysis</span><span>Personal library</span><span>Offline HTML review</span></div>
+    </div>
+  </div>;
   if (slug === "tencent-bootcamp") return <div className="case-shot case-shot-tencent" role="img" aria-label="Tencent Product Manager Bootcamp">
     <div className="tencent-detail-visual"><span>Tencent 腾讯</span><strong>{item.title}</strong><small>Foundation · Advanced</small></div>
   </div>;
+  if (!item.image) return null;
   return <div className="case-shot"><Image src={item.image} alt={`${item.title} product interface`} fill priority unoptimized sizes="(max-width: 900px) 94vw, 55vw" style={slug === "rescue-ducks" ? { objectFit: "contain" } : undefined} /></div>;
 }
 

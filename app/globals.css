@@ -149,7 +149,7 @@ img { display: block; }
 .builder-card[data-category="skill"] .builder-card-media { background: linear-gradient(145deg, #eff7e9, #dff0ea); }
 .builder-card-placeholder { position: absolute; inset: 0; display: grid; place-items: center; color: rgba(41,96,111,.42); background: radial-gradient(circle at 72% 28%, rgba(107,166,82,.18), transparent 30%); }
 .builder-card-placeholder strong { font-size: 22px; letter-spacing: -.03em; }
-.reading-cover, .job-cover, .tencent-cover { position: absolute; inset: 0; display: grid; place-items: center; }
+.reading-cover, .job-cover, .spoken-cover, .tencent-cover { position: absolute; inset: 0; display: grid; place-items: center; }
 .reading-cover { padding: 16px; color: #f7fbff; background: linear-gradient(145deg, #173c55, #245e73 56%, #2e775f); }
 .job-cover { padding: 16px; color: #f7fbff; background: linear-gradient(145deg, #143247, #275f70 58%, #607f54); }
 .reading-cover > span, .job-cover > span { width: 100%; padding: 17px; border-radius: 13px; background: rgba(9,34,48,.58); }
@@ -160,6 +160,7 @@ img { display: block; }
 .spoken-cover-window { width: 100%; padding: 18px; border: 1px solid rgba(255,255,255,.22); border-radius: 13px; background: rgba(9,34,48,.58); }
 .spoken-cover-window small { color: #cde7bb; font-size: 10px; font-weight: 800; }
 .spoken-cover-window strong { display: block; margin-top: 8px; font-size: 21px; line-height: 1.05; letter-spacing: -.03em; }
+.spoken-cover-window i { display: block; margin-top: 12px; color: rgba(255,255,255,.72); font-size: 10px; font-style: normal; font-weight: 700; }
 .tencent-cover { align-content: center; justify-items: start; gap: 8px; padding: 20px; color: #fff; background: linear-gradient(145deg, #06162f, #0d3156); }
 .tencent-cover small { color: rgba(255,255,255,.76); font-size: 12px; font-weight: 800; }
 .tencent-cover strong { max-width: 12ch; font-size: 20px; line-height: 1.12; }
@@ -436,10 +437,16 @@ img { display: block; }
 .copy-code span { display: block; margin-top: 4px; color: var(--ink-soft); font-size: 12px; }
 .case-shot { position: relative; min-height: 480px; overflow: hidden; border-radius: 22px; background: #fff; box-shadow: 0 30px 90px rgba(27,70,91,.19); transform: perspective(1400px) rotateY(-3deg); transform-origin: left center; }
 .case-shot img { object-fit: cover; object-position: center; }
-.case-shot-reading, .case-shot-job, .case-shot-tencent { min-height: 0; aspect-ratio: 1.45 / 1; }
+.case-shot-reading, .case-shot-job, .case-shot-spoken, .case-shot-tencent { min-height: 0; aspect-ratio: 1.45 / 1; }
 .case-shot-reading { background: linear-gradient(145deg, #173c55, #2d745f); }
 .case-shot-job { background: linear-gradient(145deg, #153449, #306b75 60%, #668258); }
+.case-shot-spoken { background: linear-gradient(145deg, #f4efff, #e8ddff 55%, #fff2c7); }
 .reading-detail-visual, .job-detail-visual { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; padding: clamp(30px, 5vw, 58px); color: #f7fbff; }
+.spoken-detail-visual { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; padding: clamp(30px, 5vw, 58px); color: #302254; }
+.spoken-detail-visual > span { color: #7561a5; font-size: var(--text-meta); font-weight: 900; letter-spacing: .1em; }
+.spoken-detail-visual > strong { margin-top: 16px; font-size: clamp(30px, 4.2vw, 52px); line-height: 1.05; letter-spacing: -.035em; }
+.spoken-detail-flow { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-top: 30px; }
+.spoken-detail-flow span { padding: 12px 10px; border: 1px solid rgba(82,59,137,.16); border-radius: 12px; color: #574576; background: rgba(255,255,255,.68); font-size: var(--text-meta); font-weight: 800; }
 .reading-detail-visual > span, .job-detail-visual > span { color: #cee8bc; font-size: var(--text-meta); font-weight: 900; }
 .reading-detail-visual > strong, .job-detail-visual > strong { margin-top: 16px; font-size: clamp(30px, 4.2vw, 52px); line-height: 1.05; letter-spacing: -.035em; }
 .reading-detail-visual ol, .job-detail-visual ol { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px 24px; margin: 30px 0 0; padding: 0; list-style: none; }
@@ -539,6 +546,7 @@ img { display: block; }
   .personal-archive-grid { grid-template-columns: 1fr 1fr; }
   .case-hero .shell { grid-template-columns: 1fr; }
   .case-shot { min-height: 440px; transform: none; }
+  .spoken-detail-flow { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .product-process-heading { grid-template-columns: 1fr; gap: 24px; }
   .product-process-heading h2 { max-width: 15ch; }
   .product-process-track { grid-template-columns: repeat(2, minmax(0, 1fr)); }
