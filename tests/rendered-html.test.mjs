@@ -24,7 +24,7 @@ test("renders the bilingual portfolio home pages", async () => {
     assert.match(html, /6b128693000000002a0110c1/);
     assert.match(html, new RegExp(path === "/zh" ? "视频 Demo" : "Video demo"));
     assert.match(html, /spoken-english-collector-library\.png/);
-    assert.match(html, /V1\.0\.0 · RELEASED/);
+    assert.doesNotMatch(html, /V1\.0\.0 · RELEASED/);
   }
 });
 

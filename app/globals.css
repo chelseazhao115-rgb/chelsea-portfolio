@@ -157,7 +157,6 @@ img { display: block; }
 .reading-cover strong, .job-cover strong { display: block; margin-top: 8px; font-size: 22px; line-height: 1.05; letter-spacing: -.03em; }
 .reading-cover i, .job-cover i { display: block; margin-top: 12px; color: rgba(255,255,255,.72); font-size: 10px; font-style: normal; font-weight: 700; }
 .spoken-cover { overflow: hidden; background: linear-gradient(120deg, #e9e2ff, #fff0c8); }
-.spoken-cover-release { position: absolute; right: 13px; bottom: 12px; z-index: 2; padding: 7px 10px; border: 1px solid rgba(255,255,255,.38); border-radius: 999px; color: #fff; background: rgba(43,29,87,.92); box-shadow: 0 5px 16px rgba(35,23,72,.2); font-size: 9px; font-weight: 900; letter-spacing: .09em; }
 .tencent-cover { align-content: center; justify-items: start; gap: 8px; padding: 20px; color: #fff; background: linear-gradient(145deg, #06162f, #0d3156); }
 .tencent-cover small { color: rgba(255,255,255,.76); font-size: 12px; font-weight: 800; }
 .tencent-cover strong { max-width: 12ch; font-size: 20px; line-height: 1.12; }
